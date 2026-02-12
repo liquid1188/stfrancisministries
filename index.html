@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint Francis Ministries – School for the Deaf, Uganda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #2E5266;
+  --navy-soft: #3D6A80;
+  --accent: #4A8C6F;
+  --accent-light: #5EA883;
+  --accent-pale: #E4F2EA;
+  --sky-pale: #E6F0F5;
+  --white: #FFFFFF;
+  --off-white: #FAFBFC;
+  --gray-50: #F7F8F9;
+  --gray-100: #F0F1F3;
+  --gray-200: #E2E4E8;
+  --gray-400: #9CA3AF;
+  --gray-600: #6B7280;
+  --gray-800: #374151;
+  --radius: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',-apple-system,sans-serif;color:var(--gray-800);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 0;transition:all .35s;background:transparent}
+nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+nav.solid{background:var(--navy);padding:10px 0}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);transition:color .35s}
+nav.scrolled .nav-logo{color:var(--navy)}
+.nav-logo-mark{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--accent)}
+.nav-logo-mark img{width:100%;height:100%;object-fit:cover}
+.nav-logo-text{font-weight:600;font-size:15px}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;transition:color .25s;cursor:pointer}
+.nav-links a:hover{color:var(--white)}
+.nav-links a.active{color:var(--white)}
+nav.scrolled .nav-links a{color:var(--gray-600)}
+nav.scrolled .nav-links a:hover,nav.scrolled .nav-links a.active{color:var(--navy)}
+.nav-cta{background:var(--accent)!important;color:var(--white)!important;padding:9px 20px;border-radius:8px;font-weight:600!important;transition:all .25s!important}
+.nav-cta:hover{background:#3F7A60!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(74,140,111,.3)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:5px;z-index:1001}
+.hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:background .3s}
+nav.scrolled .hamburger span{background:var(--gray-800)}
+
+/* ═══ MOBILE MENU ═══ */
+.mobile-overlay{position:fixed;inset:0;background:var(--white);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mobile-overlay.open{opacity:1;pointer-events:all}
+.mobile-overlay a{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);text-decoration:none;cursor:pointer}
+.mobile-overlay a:hover{color:var(--accent)}
+.mobile-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:28px;color:var(--gray-600);cursor:pointer}
+
+/* ═══ PAGE SYSTEM ═══ */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ═══ BUTTONS ═══ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:14px 28px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;text-decoration:none;transition:all .25s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:var(--white)}
+.btn-primary:hover{background:#3F7A60;transform:translateY(-1px);box-shadow:0 6px 20px rgba(74,140,111,.3)}
+.btn-ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.12)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:var(--white);transform:translateY(-1px)}
+.btn-dark{background:var(--navy);color:var(--white)}
+.btn-dark:hover{background:var(--navy-soft);transform:translateY(-1px);box-shadow:0 6px 20px rgba(46,82,102,.2)}
+.btn-white{background:var(--white);color:var(--navy)}
+.btn-white:hover{background:var(--gray-50);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.1)}
+.btn-outline{background:transparent;color:var(--navy);border:1.5px solid var(--gray-200)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.btn-outline-light{background:transparent;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.15)}
+.btn-outline-light:hover{background:rgba(255,255,255,.06);color:var(--white);border-color:rgba(255,255,255,.25)}
+.btn-sm{padding:10px 20px;font-size:13px}
+
+/* ═══ SHARED STYLES ═══ */
+.section{padding:100px 0}
+.section-alt{background:var(--off-white)}
+.section-head{margin-bottom:48px}
+.section-head.center{text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.eyebrow::before{content:'';width:24px;height:1.5px;background:var(--accent)}
+.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);color:var(--navy);line-height:1.2;letter-spacing:-.02em;margin-bottom:14px}
+.section-head h2 em{font-style:italic;color:var(--accent)}
+.section-head p{font-size:16px;line-height:1.7;color:var(--gray-600);max-width:560px}
+.section-head.center p{margin:0 auto}
+
+/* ═══ PAGE BANNER ═══ */
+.page-banner{position:relative;padding:160px 0 80px;background:var(--navy);overflow:hidden}
+.page-banner-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.25}
+.page-banner-overlay{position:absolute;inset:0;background:linear-gradient(170deg,rgba(46,82,102,.9),rgba(46,82,102,.7))}
+.page-banner .container{position:relative;z-index:2}
+.page-banner h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,56px);color:var(--white);margin-bottom:12px;letter-spacing:-.02em}
+.page-banner p{font-size:17px;color:rgba(255,255,255,.6);max-width:560px;line-height:1.7}
+
+/* ═══ HOME: HERO ═══ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:var(--navy)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(170deg,#2E5266 0%,#35607A 40%,#3D6E8A 70%,#2E5266 100%)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 75% 25%,rgba(74,140,111,.12) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(61,106,128,.1) 0%,transparent 50%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:140px 0 100px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-light);margin-bottom:24px;animation:fadeUp .7s ease both}
+.hero-eyebrow::before{content:'';width:24px;height:1.5px;background:var(--accent)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,58px);color:var(--white);line-height:1.12;letter-spacing:-.02em;margin-bottom:24px;animation:fadeUp .7s ease .1s both}
+.hero h1 em{font-style:italic;color:var(--accent-light)}
+.hero-desc{font-size:16px;line-height:1.7;color:rgba(255,255,255,.6);max-width:440px;margin-bottom:36px;animation:fadeUp .7s ease .2s both}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .7s ease .3s both}
+.hero-visual{position:relative;animation:fadeUp .9s ease .3s both}
+.hero-img-wrap{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-xl)}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(46,82,102,.35) 0%,transparent 40%);pointer-events:none}
+.hero-stat-float{position:absolute;bottom:-20px;left:-20px;background:var(--white);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:14px;z-index:3}
+.hero-stat-icon{width:44px;height:44px;border-radius:10px;background:var(--accent-pale);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hero-stat-float .num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--navy);line-height:1}
+.hero-stat-float .lbl{font-size:12px;color:var(--gray-600);font-weight:500}
+
+/* ═══ TICKER ═══ */
+.ticker{background:var(--off-white);border-bottom:1px solid var(--gray-100);padding:20px 0}
+.ticker-inner{display:flex;gap:48px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ticker-item{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--gray-600);white-space:nowrap}
+.ticker-item .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.5}
+.ticker-item strong{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);font-weight:700}
+
+/* ═══ TWO-COL ═══ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.two-col img.rounded{border-radius:var(--radius);width:100%;object-fit:cover;box-shadow:var(--shadow-lg)}
+.two-col .text-col p{font-size:16px;line-height:1.8;color:var(--gray-600);margin-bottom:16px}
+.two-col .text-col p:last-of-type{margin-bottom:0}
+
+/* ═══ ABOUT VISUAL ═══ */
+.about-visual{position:relative}
+.about-img-main{border-radius:var(--radius);width:100%;aspect-ratio:5/6;object-fit:cover;box-shadow:var(--shadow-lg)}
+.about-img-inset{position:absolute;bottom:-28px;right:-28px;width:180px;height:180px;border-radius:var(--radius);object-fit:cover;border:5px solid var(--white);box-shadow:var(--shadow-lg);z-index:2}
+
+/* ═══ PHOTO STRIP ═══ */
+.photo-strip{padding:0;overflow:hidden;background:var(--white)}
+.photo-strip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.photo-strip-item{aspect-ratio:4/3;overflow:hidden;position:relative}
+.photo-strip-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.photo-strip-item:hover img{transform:scale(1.05)}
+
+/* ═══ CARDS ═══ */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);overflow:hidden;transition:all .3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent}
+.card-img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:28px 24px}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px}
+.card:nth-child(1) .card-icon{background:var(--accent-pale)}
+.card:nth-child(2) .card-icon{background:var(--sky-pale)}
+.card:nth-child(3) .card-icon{background:#F0EBF5}
+.card h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin-bottom:10px}
+.card p{font-size:14.5px;line-height:1.7;color:var(--gray-600)}
+
+/* ═══ QUOTE ═══ */
+.quote-section{padding:80px 0;background:var(--off-white);border-top:1px solid var(--gray-100);border-bottom:1px solid var(--gray-100)}
+.quote-grid{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:820px;margin:0 auto}
+.quote-portrait{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid var(--white);box-shadow:var(--shadow-lg);flex-shrink:0}
+.quote-text blockquote{font-family:'Playfair Display',serif;font-size:clamp(16px,2vw,20px);font-style:italic;line-height:1.7;color:var(--gray-800);margin-bottom:16px;font-weight:400}
+.quote-attr{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+
+/* ═══ CTA CARD ═══ */
+.cta-section{padding:100px 0;background:var(--white)}
+.cta-card{background:var(--navy);border-radius:20px;padding:72px 64px;text-align:center;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 80% 90%,rgba(74,140,111,.1) 0%,transparent 50%),radial-gradient(ellipse 40% 50% at 15% 15%,rgba(61,106,128,.08) 0%,transparent 50%)}
+.cta-card>*{position:relative;z-index:1}
+.cta-card h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);color:var(--white);margin-bottom:16px;letter-spacing:-.02em;line-height:1.2}
+.cta-card h2 em{font-style:italic;color:var(--accent-light)}
+.cta-card .desc{font-size:16px;color:rgba(255,255,255,.55);max-width:480px;margin:0 auto 32px;line-height:1.7}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.cta-note{font-size:13px;color:rgba(255,255,255,.35);line-height:1.6}
+.cta-note strong{color:rgba(255,255,255,.55)}
+
+/* ═══ ABOUT PAGE ═══ */
+.founder-section .img-col img{border-radius:var(--radius);width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:var(--shadow-lg)}
+.patron-grid{display:grid;grid-template-columns:200px 1fr;gap:48px;align-items:start}
+.patron-grid img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow-md)}
+.patron-grid h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--navy);margin-bottom:16px}
+.patron-grid p{font-size:15px;line-height:1.8;color:var(--gray-600);margin-bottom:12px}
+
+/* ═══ SCHOOL PAGE ═══ */
+.school-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.school-img-grid img{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:var(--shadow-md)}
+
+/* ═══ TIMELINE ═══ */
+.timeline{max-width:700px;margin:0 auto;position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--gray-200)}
+.timeline-item{position:relative;margin-bottom:40px}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{position:absolute;left:-40px;top:4px;width:28px;height:28px;border-radius:50%;background:var(--accent-pale);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center}
+.timeline-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.timeline-year{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.timeline-item p{font-size:15px;line-height:1.7;color:var(--gray-600)}
+
+/* ═══ DONATE PAGE ═══ */
+.donate-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.donate-benefits{list-style:none;display:flex;flex-direction:column;gap:16px;margin:24px 0 32px}
+.donate-benefits li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--gray-800);padding:14px 18px;background:var(--accent-pale);border-radius:10px;font-weight:500}
+.donate-benefits li .check{color:var(--accent);font-size:18px;flex-shrink:0}
+.donate-img{border-radius:var(--radius);width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:var(--shadow-lg)}
+
+/* ═══ VOLUNTEER ═══ */
+.vol-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:32px 0}
+.vol-role{background:var(--white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:24px 20px;text-align:center;transition:all .3s}
+.vol-role:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.vol-role .icon{font-size:28px;margin-bottom:10px}
+.vol-role h4{font-size:15px;font-weight:600;color:var(--navy)}
+
+/* ═══ CONTACT ═══ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contact-info-card{background:var(--off-white);border-radius:var(--radius);padding:36px;border:1px solid var(--gray-100)}
+.contact-info-card h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin-bottom:20px}
+.contact-detail{display:flex;align-items:start;gap:14px;margin-bottom:20px;font-size:15px;color:var(--gray-600);line-height:1.6}
+.contact-detail .icon{font-size:20px;flex-shrink:0;margin-top:2px}
+.contact-detail a{color:var(--accent);text-decoration:none;font-weight:500}
+.contact-detail a:hover{text-decoration:underline}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;letter-spacing:.02em}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--gray-800);transition:border-color .2s;background:var(--white)}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:120px}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--gray-50);border-top:1px solid var(--gray-100);padding:64px 0 32px}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.4fr;gap:40px;margin-bottom:48px}
+.footer-brand .nav-logo{color:var(--navy);margin-bottom:14px}
+.footer-brand p{font-size:13.5px;line-height:1.7;color:var(--gray-400)}
+.footer-col h4{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:18px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{color:var(--gray-400);text-decoration:none;font-size:14px;transition:color .2s;cursor:pointer}
+.footer-col a:hover{color:var(--accent)}
+.footer-col.contact-col p{font-size:13.5px;line-height:1.7;color:var(--gray-400);margin-bottom:14px}
+.footer-socials{display:flex;gap:8px}
+.footer-socials a{width:36px;height:36px;border-radius:8px;border:1px solid var(--gray-200);display:flex;align-items:center;justify-content:center;color:var(--gray-400);transition:all .2s}
+.footer-socials a:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-pale)}
+.footer-bottom{padding-top:24px;border-top:1px solid var(--gray-200);display:flex;justify-content:space-between;font-size:12.5px;color:var(--gray-400)}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .hero-grid,.two-col,.about-grid,.donate-grid,.contact-grid,.patron-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{max-width:420px}
+  .about-img-main{aspect-ratio:4/3}
+  .about-img-inset{width:130px;height:130px;bottom:-16px;right:-8px}
+  .cards-grid{grid-template-columns:1fr;gap:16px}
+  .photo-strip-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .cta-card{padding:52px 28px}
+  .ticker-inner{gap:24px}
+  .quote-grid{grid-template-columns:1fr;text-align:center;gap:24px}
+  .quote-portrait{margin:0 auto}
+  .school-img-grid{grid-template-columns:1fr}
+  .patron-grid{grid-template-columns:1fr}
+  .patron-grid img{max-width:200px;margin:0 auto}
+}
+@media(max-width:600px){
+  .hero-grid{padding:110px 0 60px}
+  .hero-actions{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .hero-stat-float{bottom:-14px;left:-8px;padding:14px 18px}
+  .hero-stat-float .num{font-size:22px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  .cta-btns{flex-direction:column;align-items:center}
+  .cta-btns .btn{max-width:280px}
+  .vol-roles{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="navbar">
+  <div class="container">
+    <a class="nav-logo" onclick="navigateTo('home')">
+      <div class="nav-logo-mark"><img src="https://i0.wp.com/stfrancisministries.org/wp-content/uploads/2022/01/cropped-July20-7-modified-e1642285295140.png?fit=60%2C58&ssl=1" alt="Logo"></div>
+      <span class="nav-logo-text">Saint Francis Ministries</span>
+    </a>
+    <ul class="nav-links">
+      <li><a onclick="navigateTo('about')" data-page="about">About</a></li>
+      <li><a onclick="navigateTo('school')" data-page="school">Our School</a></li>
+      <li><a onclick="navigateTo('deaf-adults')" data-page="deaf-adults">Deaf Adults</a></li>
+      <li><a onclick="navigateTo('volunteer')" data-page="volunteer">Volunteer</a></li>
+      <li><a onclick="navigateTo('contact')" data-page="contact">Contact</a></li>
+      <li><a onclick="navigateTo('donate')" class="nav-cta" data-page="donate">Donate</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══════════ MOBILE MENU ═══════════ -->
+<div class="mobile-overlay" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">&times;</button>
+  <a onclick="navigateTo('home');toggleMenu()">Home</a>
+  <a onclick="navigateTo('about');toggleMenu()">About</a>
+  <a onclick="navigateTo('school');toggleMenu()">Our School</a>
+  <a onclick="navigateTo('deaf-adults');toggleMenu()">Deaf Adults</a>
+  <a onclick="navigateTo('donate');toggleMenu()">Donate</a>
+  <a onclick="navigateTo('volunteer');toggleMenu()">Volunteer</a>
+  <a onclick="navigateTo('contact');toggleMenu()">Contact</a>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ HOME PAGE ═══════════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">Nebbi Diocese, Uganda</div>
+          <h1>Every Deaf Child Deserves a <em>Brighter Future</em></h1>
+          <p class="hero-desc">St. Francis de Sales School for the Deaf is a safe haven where children thrive through sign language, academic excellence, and spiritual growth.</p>
+          <div class="hero-actions">
+            <a onclick="navigateTo('donate')" class="btn btn-primary">Donate Today</a>
+            <a onclick="navigateTo('about')" class="btn btn-ghost">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-228.jpg" alt="Students at St. Francis de Sales School">
+          </div>
+          <div class="hero-stat-float">
+            <div class="hero-stat-icon">&#x1F91F;</div>
+            <div><div class="num">50+</div><div class="lbl">Students supported</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ticker">
+    <div class="container">
+      <div class="ticker-inner">
+        <div class="ticker-item"><strong>50</strong> Deaf Students</div>
+        <div class="ticker-item"><span class="dot"></span></div>
+        <div class="ticker-item"><strong>5</strong> Campus Buildings</div>
+        <div class="ticker-item"><span class="dot"></span></div>
+        <div class="ticker-item"><strong>14</strong> Dedicated Team Members</div>
+        <div class="ticker-item"><span class="dot"></span></div>
+        <div class="ticker-item"><strong>1</strong> Mission of Love</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="about-visual reveal">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-221.jpg" alt="Rannah with students" class="about-img-main">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-093.jpg" alt="Students learning" class="about-img-inset">
+        </div>
+        <div class="text-col">
+          <div class="section-head">
+            <div class="eyebrow reveal">Our Mission</div>
+            <h2 class="reveal">A Safe Haven for Deaf Children in <em>Uganda</em></h2>
+          </div>
+          <p class="reveal">Founded and operated by Saint Francis Ministries, St. Francis de Sales School for the Deaf is more than just a school &mdash; it is a nurturing community in Uganda&rsquo;s Nebbi Diocese where children are seen, heard, and empowered.</p>
+          <p class="reveal">Through sign language development, academic excellence, and spiritual growth, we break barriers and create pathways for children who deserve every opportunity to flourish.</p>
+          <br>
+          <a onclick="navigateTo('about')" class="btn btn-dark reveal">About Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-strip">
+    <div class="photo-strip-grid">
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-223.jpg" alt="Campus life"></div>
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2021/12/dronephoto-1.jpg" alt="Aerial view"></div>
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-122.jpg" alt="Deaf adults"></div>
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2018/05/32352809684_4cf7032fc8_o.jpg" alt="School"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow reveal">How We Help</div>
+        <h2 class="reveal">Creating <em>Real Impact</em></h2>
+        <p class="reveal">We create places and spaces that positively impact the Deaf children of Uganda and the environment that surrounds them.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-093.jpg" alt="Sign language" class="card-img">
+          <div class="card-body"><div class="card-icon">&#x1F91F;</div><h3>Sign Language</h3><p>We provide a rich sign language environment where children develop their primary language &mdash; building the foundation for all future learning and communication.</p></div>
+        </div>
+        <div class="card reveal reveal-d1">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-228.jpg" alt="Academics" class="card-img">
+          <div class="card-body"><div class="card-icon">&#x1F4DA;</div><h3>Academic Excellence</h3><p>Our curriculum is tailored to meet the unique needs of Deaf students, ensuring every child has access to quality education for a fulfilling future.</p></div>
+        </div>
+        <div class="card reveal reveal-d2">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-122.jpg" alt="Spiritual growth" class="card-img">
+          <div class="card-body"><div class="card-icon">&#x271D;&#xFE0F;</div><h3>Spiritual Growth</h3><p>With God at the center, we nurture the spiritual lives of our students, creating a community of faith, hope, and love.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-grid reveal">
+        <img src="https://i0.wp.com/stfrancisministries.org/wp-content/uploads/2022/05/Screenshot-716.png" alt="St. Francis de Sales" class="quote-portrait">
+        <div class="quote-text">
+          <blockquote>&ldquo;Be at peace. Do not look forward in fear to the changes of life; rather look to them with full hope as they arise. God, whose very own you are, will deliver you from out of them. He has kept you hitherto, and He will lead you safely through all things.&rdquo;</blockquote>
+          <div class="quote-attr">St. Francis de Sales &middot; 1567&ndash;1622</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Join Us in Making a <em>Difference</em></h2>
+        <p class="desc">Every donation helps provide vital resources &mdash; education, meals, and safe housing &mdash; for our students. Together, we can break barriers and create brighter futures.</p>
+        <div class="cta-btns">
+          <a onclick="navigateTo('donate')" class="btn btn-white">Donate Online</a>
+          <a onclick="navigateTo('volunteer')" class="btn btn-outline-light">Volunteer</a>
+        </div>
+        <div class="cta-note"><strong>Prefer to mail a check? Avoid processing fees.</strong><br>Saint Francis Ministries &middot; 307 21st Street &middot; Canyon, TX 79015</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ ABOUT PAGE ══════════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-banner">
+    <div class="page-banner-bg" style="background-image:url('https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-093.jpg')"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container">
+      <h1>About Us</h1>
+      <p>Saint Francis Ministries is a 501(c)(3) nonprofit dedicated to serving the Deaf and disabled in Uganda through spiritual, linguistic, and academic empowerment.</p>
+    </div>
+  </div>
+
+  <section class="section founder-section">
+    <div class="container">
+      <div class="two-col">
+        <div class="img-col reveal">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-221.jpg" alt="Rannah, Founder">
+        </div>
+        <div class="text-col">
+          <div class="section-head">
+            <div class="eyebrow reveal">Meet Our Founder</div>
+            <h2 class="reveal">Rannah <em>Libutti</em></h2>
+          </div>
+          <p class="reveal">In 2014, after an intense conversion and baptism into the Catholic Church, God led Rannah to a Deaf school in Kampala, Uganda, where she spent seven months learning and growing.</p>
+          <p class="reveal">Her first day at school was also the first day of a student just two years younger than her who had never had a language. The realization that she had never read or heard the Gospels or been told of God&rsquo;s infinite love left Rannah saddened with a heart yearning to help change those circumstances.</p>
+          <p class="reveal">In September 2016, Bishop Wanok of the Nebbi Diocese offered her a center to be used as a Deaf boarding school. In one day, a distant dream became reality.</p>
+          <p class="reveal" style="font-style:italic;color:var(--navy);font-weight:500">&ldquo;It starts with a language, it starts with an education, and it starts with just one child &mdash; and through Christ, may it be accomplished.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="patron-grid">
+        <div class="reveal">
+          <img src="https://i0.wp.com/stfrancisministries.org/wp-content/uploads/2022/05/Screenshot-716.png" alt="St. Francis de Sales">
+        </div>
+        <div>
+          <div class="section-head">
+            <div class="eyebrow reveal">Our Patron</div>
+            <h3 class="reveal" style="font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:16px">Saint Francis de Sales</h3>
+          </div>
+          <p class="reveal">In 1605, St. Francis de Sales met Martin, a young man about 25 years old who, due to his deafness, had never received any formal education or instruction in the Catholic Faith.</p>
+          <p class="reveal">Moved with deep compassion, St. Francis recognized that without intervention, Martin would remain unaware of God&rsquo;s love. Determined to change this, he developed his own form of sign language and personally taught Martin about Catholicism.</p>
+          <p class="reveal">By 1606, Martin was able to receive the Holy Eucharist for the first time, and two years later, he was confirmed. He embraced a devout prayer life, examined his conscience each evening, and regularly went to confession with St. Francis. After St. Francis&rsquo; passing, Martin visited his grave almost every day until his own death.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Support Our <em>Mission</em></h2>
+        <p class="desc">Help us continue empowering Deaf children in Uganda through education, community, and faith.</p>
+        <div class="cta-btns">
+          <a onclick="navigateTo('donate')" class="btn btn-white">Donate Now</a>
+          <a onclick="navigateTo('volunteer')" class="btn btn-outline-light">Volunteer</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ SCHOOL PAGE ═════════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page" id="page-school">
+  <div class="page-banner">
+    <div class="page-banner-bg" style="background-image:url('https://stfrancisministries.org/wp-content/uploads/2018/05/32352809684_4cf7032fc8_o.jpg')"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container">
+      <h1>Our School</h1>
+      <p>St. Francis de Sales School for the Deaf is a Catholic primary and nursery boarding school founded in 2017 in the West Nile region of Uganda.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="text-col">
+          <div class="section-head">
+            <div class="eyebrow reveal">Our Story</div>
+            <h2 class="reveal">Education That <em>Empowers</em></h2>
+          </div>
+          <p class="reveal">The Deaf are often cultural outcasts in Ugandan society &mdash; isolated, disenfranchised, and stigmatized. They are at greater risk of being abused and neglected, and are often thought of as unable to learn.</p>
+          <p class="reveal">At Saint Francis Ministries, our daily goal is to offer Deaf children the opportunity to learn sign language and be opened to the Word of God &mdash; a life of prayer, the understanding of Truth, and the reception of the Sacraments.</p>
+          <p class="reveal">We are dedicated to providing quality education that empowers our students, allowing them to pursue higher education, secure meaningful employment, and build families of their own.</p>
+        </div>
+        <div class="reveal">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-228.jpg" alt="Students" class="rounded" style="aspect-ratio:4/5">
+        </div>
+      </div>
+      <div class="school-img-grid reveal">
+        <img src="https://stfrancisministries.org/wp-content/uploads/2021/12/dronephoto-1.jpg" alt="Aerial view of campus">
+        <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-223.jpg" alt="Campus life">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="two-col">
+        <div class="reveal">
+          <img src="https://i0.wp.com/stfrancisministries.org/wp-content/uploads/2022/01/Screenshot-2101.png" alt="New school building plans" class="rounded" style="aspect-ratio:auto">
+        </div>
+        <div class="text-col">
+          <div class="section-head">
+            <div class="eyebrow reveal">Looking Ahead</div>
+            <h2 class="reveal">New 500-Student <em>Campus</em></h2>
+          </div>
+          <p class="reveal">In 2022, Saint Francis Ministries took a significant step forward with the announcement of a new 500-student boarding school in Nyapea, Uganda.</p>
+          <p class="reveal">We are excited to see our dream take shape. Your support helps us break ground on this transformative project that will dramatically expand our ability to serve the Deaf community.</p>
+          <br>
+          <a onclick="navigateTo('donate')" class="btn btn-primary reveal">Help Us Build</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Above All, <em>Jesus Christ</em></h2>
+        <p class="desc">We are here to provide our Deaf students with the most precious gift in this world: Jesus Christ.</p>
+        <div class="cta-btns"><a onclick="navigateTo('donate')" class="btn btn-white">Donate Now</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ DEAF ADULTS PAGE ════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page" id="page-deaf-adults">
+  <div class="page-banner">
+    <div class="page-banner-bg" style="background-image:url('https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-122.jpg')"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container">
+      <h1>Deaf Adults</h1>
+      <p>Empowering Deaf adults through employment, spiritual and linguistic education, and building a true understanding of Christ and His Church.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="text-col">
+          <div class="section-head">
+            <div class="eyebrow reveal">Our Program</div>
+            <h2 class="reveal">Building <em>Futures</em> Together</h2>
+          </div>
+          <p class="reveal">In Uganda, many young Deaf adults face unemployment, lack of education, and are often targets of ridicule and discrimination. Without opportunities, many struggle to find stable work, spending their days on the streets.</p>
+          <p class="reveal">While working at the school, Deaf adults serve as role models for younger students, helping to form a supportive Deaf community that reflects Christ&rsquo;s eternal love.</p>
+          <p class="reveal">Our hope is for them to know and understand God&rsquo;s love, to be received into full communion with the Church, and to receive education and employment opportunities according to their desires.</p>
+        </div>
+        <div class="reveal">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-122.jpg" alt="Deaf adults program" class="rounded" style="aspect-ratio:4/5">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <div class="eyebrow reveal">Our Journey</div>
+        <h2 class="reveal">A Growing <em>Community</em></h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2016</div>
+          <p>God began molding a friendship between our founder and young Deaf adults in Paidha, starting with interpreting Sunday Mass &mdash; something they had never experienced before.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2017</div>
+          <p>St. Francis de Sales School for the Deaf opened, and the Deaf adult program began developing in beautiful ways through God&rsquo;s grace.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2018</div>
+          <p>Thanks to many supporters, Saint Francis Ministries sent four young adults to secondary school. Six others moved to the school village to work and serve as role models.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2020&ndash;21</div>
+          <p>During the pandemic school closures, we continued providing housing and support to all Deaf adults in our program.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">2022</div>
+          <p>Students returned to secondary school, others joined vocational training through the Uganda National Association for the Deaf, and several continued working at our primary school.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h2>Help Us <em>Empower</em> Deaf Adults</h2>
+        <p class="desc">Your support provides employment, education, and hope for Deaf adults in Uganda.</p>
+        <div class="cta-btns"><a onclick="navigateTo('donate')" class="btn btn-white">Donate Now</a><a onclick="navigateTo('contact')" class="btn btn-outline-light">Get in Touch</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ DONATE PAGE ═════════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page" id="page-donate">
+  <div class="page-banner">
+    <div class="page-banner-bg" style="background-image:url('https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-108.jpg')"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container">
+      <h1>Donate</h1>
+      <p>Your generosity changes lives. Become a monthly donor or make a one-time gift to support the Deaf children of Uganda.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="donate-grid">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow reveal">Your Gift Provides</div>
+            <h2 class="reveal">Change a Life <em>Today</em></h2>
+          </div>
+          <p class="reveal" style="font-size:16px;line-height:1.7;color:var(--gray-600);margin-bottom:8px">Through your donation, you will be providing a child with:</p>
+          <ul class="donate-benefits reveal">
+            <li><span class="check">&#x2714;</span> Hope for the future</li>
+            <li><span class="check">&#x2714;</span> A place where they are loved and cared for</li>
+            <li><span class="check">&#x2714;</span> An opportunity for knowledge</li>
+            <li><span class="check">&#x2714;</span> Growth in Jesus Christ</li>
+            <li><span class="check">&#x2714;</span> Growth in the Church &amp; the Sacraments</li>
+          </ul>
+          <p class="reveal" style="font-size:16px;line-height:1.7;color:var(--gray-800);font-weight:600;margin-bottom:24px">Together, we can change the lives of the Deaf in Uganda!</p>
+
+          <div class="reveal" style="background:var(--off-white);border:1px solid var(--gray-100);border-radius:var(--radius);padding:28px;margin-top:20px">
+            <h3 style="font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);margin-bottom:12px">Donate by Check</h3>
+            <p style="font-size:14px;color:var(--gray-600);line-height:1.7">Avoid processing fees by mailing a check payable to:</p>
+            <p style="font-size:15px;color:var(--navy);font-weight:600;margin-top:8px;line-height:1.7">Saint Francis Ministries<br>307 21st Street<br>Canyon, TX 79015</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-108.jpg" alt="Donate" class="donate-img">
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ VOLUNTEER PAGE ══════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page" id="page-volunteer">
+  <div class="page-banner">
+    <div class="page-banner-bg" style="background-image:url('https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-223.jpg')"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container">
+      <h1>Volunteer</h1>
+      <p>We are always seeking long-term volunteers (1 year or more) who are willing to assist in the important work God has set before us.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:800px">
+      <div class="section-head center">
+        <div class="eyebrow reveal">Current Needs</div>
+        <h2 class="reveal">Where You <em>Fit In</em></h2>
+        <p class="reveal">All positions require certification. If you are interested, we would love to hear from you!</p>
+      </div>
+      <div class="vol-roles reveal">
+        <div class="vol-role"><div class="icon">&#x1F4DA;</div><h4>Teachers</h4></div>
+        <div class="vol-role"><div class="icon">&#x1FA7A;</div><h4>Catholic Nurse</h4></div>
+        <div class="vol-role"><div class="icon">&#x1F9D1;&zwj;&#x2695;&#xFE0F;</div><h4>Physical / Occupational Therapist</h4></div>
+        <div class="vol-role"><div class="icon">&#x1F91D;</div><h4>Counselor for the Deaf</h4></div>
+        <div class="vol-role"><div class="icon">&#x271D;&#xFE0F;</div><h4>Catechist</h4></div>
+      </div>
+      <div class="reveal" style="text-align:center;margin-top:40px">
+        <p style="font-size:16px;color:var(--gray-600);margin-bottom:20px;line-height:1.7">We are excited to see where you fit in God&rsquo;s plan!</p>
+        <a onclick="navigateTo('contact')" class="btn btn-primary">Contact Us to Volunteer</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-strip">
+    <div class="photo-strip-grid">
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-221.jpg" alt="Community"></div>
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-228.jpg" alt="Students"></div>
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2021/12/dronephoto-1.jpg" alt="Campus"></div>
+      <div class="photo-strip-item"><img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-122.jpg" alt="Adults"></div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- ═══════════ CONTACT PAGE ════════════ -->
+<!-- ══════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-banner">
+    <div class="page-banner-bg" style="background-image:url('https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-223.jpg')"></div>
+    <div class="page-banner-overlay"></div>
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Have questions or want to join our email list? We&rsquo;d love to hear from you.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow reveal">Get in Touch</div>
+            <h2 class="reveal">Send Us a <em>Message</em></h2>
+          </div>
+          <form class="reveal" onsubmit="event.preventDefault();alert('Thank you for your message! We will get back to you soon.')">
+            <div class="form-group">
+              <label>Name *</label>
+              <input type="text" required placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" required placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+        <div>
+          <div class="contact-info-card reveal">
+            <h3>Contact Information</h3>
+            <div class="contact-detail">
+              <span class="icon">&#x1F4E7;</span>
+              <div><strong style="color:var(--navy);display:block;margin-bottom:2px">Email</strong><a href="mailto:stfrancisdeaf@gmail.com">stfrancisdeaf@gmail.com</a></div>
+            </div>
+            <div class="contact-detail">
+              <span class="icon">&#x1F4CD;</span>
+              <div><strong style="color:var(--navy);display:block;margin-bottom:2px">Mailing Address</strong>Saint Francis Ministries<br>307 21st Street<br>Canyon, TX 79015</div>
+            </div>
+            <div class="contact-detail">
+              <span class="icon">&#x1F310;</span>
+              <div><strong style="color:var(--navy);display:block;margin-bottom:2px">Follow Us</strong>
+                <div style="display:flex;gap:8px;margin-top:6px">
+                  <a href="https://www.facebook.com/stfrancisministries" target="_blank" style="display:inline-flex;align-items:center;gap:4px;font-size:13px">Facebook &rarr;</a>
+                  <a href="https://www.instagram.com/stfrancisdeaf" target="_blank" style="display:inline-flex;align-items:center;gap:4px;font-size:13px">Instagram &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="reveal" style="margin-top:24px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md)">
+            <img src="https://stfrancisministries.org/wp-content/uploads/2025/10/St.Francis-De-sales-093.jpg" alt="Our community" style="width:100%;aspect-ratio:16/10;object-fit:cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ═══════════ FOOTER (all pages) ═══════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" onclick="navigateTo('home')">
+          <div class="nav-logo-mark"><img src="https://i0.wp.com/stfrancisministries.org/wp-content/uploads/2022/01/cropped-July20-7-modified-e1642285295140.png?fit=60%2C58&ssl=1" alt="Logo"></div>
+          <span class="nav-logo-text">Saint Francis Ministries</span>
+        </a>
+        <p>Established and operated by Saint Francis Ministries, the St. Francis de Sales School for the Deaf is a safe haven for Deaf students in the Nebbi Diocese of Uganda.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a onclick="navigateTo('about')">About Us</a></li>
+          <li><a onclick="navigateTo('school')">Our School</a></li>
+          <li><a onclick="navigateTo('deaf-adults')">Deaf Adults</a></li>
+          <li><a href="https://stfrancisministries.org/blog/" target="_blank">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <ul>
+          <li><a onclick="navigateTo('donate')">Donate</a></li>
+          <li><a onclick="navigateTo('volunteer')">Volunteer</a></li>
+          <li><a href="https://stfrancisministries.org/donor-dashboard/" target="_blank">Donor Dashboard</a></li>
+          <li><a onclick="navigateTo('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact-col">
+        <h4>Reach Us</h4>
+        <p>Saint Francis Ministries<br>307 21st Street<br>Canyon, TX 79015</p>
+        <p><a href="mailto:stfrancisdeaf@gmail.com">stfrancisdeaf@gmail.com</a></p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/stfrancisministries" target="_blank" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="https://www.instagram.com/stfrancisdeaf" target="_blank" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Saint Francis Ministries. All rights reserved.</span>
+      <span>Made with love for the children of Uganda</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ═══ SPA NAVIGATION ═══
+function navigateTo(page) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // Show target
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+
+  // Update nav active state
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  // Nav style: home = transparent, others = solid initially
+  const nav = document.getElementById('navbar');
+  if (page === 'home') {
+    nav.classList.remove('solid');
+    handleScroll();
+  } else {
+    nav.classList.remove('scrolled');
+    nav.classList.add('solid');
+  }
+
+  // Re-observe reveals
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+  }, 100);
+}
+
+// ═══ SCROLL HANDLING ═══
+function handleScroll() {
+  const nav = document.getElementById('navbar');
+  const isHome = document.getElementById('page-home').classList.contains('active');
+  if (isHome) {
+    nav.classList.remove('solid');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  } else {
+    if (window.scrollY > 60) {
+      nav.classList.remove('solid');
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+      nav.classList.add('solid');
+    }
+  }
+}
+window.addEventListener('scroll', handleScroll);
+
+// ═══ MOBILE MENU ═══
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ═══ REVEAL OBSERVER ═══
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
